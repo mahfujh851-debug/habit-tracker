@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Habit Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .habit-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fafafa;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .habit-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .streak {
+            font-size: 14px;
+            color: #666;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Daily Habits</h2>
+    <div id="habit-list">
+        <!-- Habits will be loaded here -->
+    </div>
+</div>
+
+<script>
+    const habits = [
+        { id: 1, name: "Drink 2L Water", streak: 5, done: false },
+        { id: 2, name: "Read for 15 Mins", streak: 3, done: false },
+        { id: 3, name: "30 Min Exercise", streak: 1, done: false }
+    ];
+
+    function renderHabits() {
+        const listContainer = document.getElementById('habit-list');
+        listContainer.innerHTML = '';
+
+        habits.forEach(habit => {
+            const item = document.createElement('div');
+            item.className = 'habit-item';
+            
+            item.innerHTML = `
+                <div class="habit-left">
+                    <input type="checkbox" ${habit.done ? 'checked' : ''} onclick="toggleHabit(${habit.id})">
+                    <span class="${habit.done ? 'completed' : ''}">${habit.name}</span>
+                </div>
+                <div class="streak">🔥 ${habit.streak} days</div>
+            `;
+            listContainer.appendChild(item);
+        });
+    }
+
+    function toggleHabit(id) {
+        const habit = habits.find(h => h.id === id);
+        if (habit) {
+            habit.done = !habit.done;
+            if (habit.done) {
+                habit.streak += 1;
+            } else {
+                habit.streak -= 1;
+            }
+            renderHabits();
+        }
+    }
+
+    // Initial render
+    renderHabits();
+</script>
+
+</body>
+</html>
